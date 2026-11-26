@@ -1,3 +1,3 @@
 
-## 16:10 | worktree-admin
-Provisioned admin portal (Supabase `gbaepwxbatrctxoyeysm`); deployed P0 (schema/RBAC/RLS) + P1 (Auth/TOTP/MFA) + firewall rate limit + Storage RLS; mobile auth flows tested; main site untouched; commits 9b39878/da4e9d8/13d3552.
+## 17:17 | worktree-admin
+Styled auth UI (logo, fonts, CSP), hardened (QA deleted, pwd change, history scrubbed), 19/19 validation pass, force-pushed, started P2 SQL: audit triggers, apply_record_table() RLS primitive.
