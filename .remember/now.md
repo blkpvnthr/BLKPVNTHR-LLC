@@ -1,3 +1,3 @@
 
-## 12:45 | worktree-admin
-Infra audit + OAuth auth complete; admin portal arch designed (RLS/RBAC/8-schema/P0-P6 build plan); Supabase proj gbaepwxbatrctxoyeysm identified; v2 build broken (.remember commit); supabase CLI link blocked on SUPABASE_ACCESS_TOKEN env var.
+## 16:10 | worktree-admin
+Provisioned admin portal (Supabase `gbaepwxbatrctxoyeysm`); deployed P0 (schema/RBAC/RLS) + P1 (Auth/TOTP/MFA) + firewall rate limit + Storage RLS; mobile auth flows tested; main site untouched; commits 9b39878/da4e9d8/13d3552.
