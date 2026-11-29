@@ -17,6 +17,7 @@ export const NAV = [
     [
       ['Dashboard', ''],
       ['Grant Readiness', 'grant-readiness'],
+      ['Readiness Requirements', 'readiness-requirements'],
       ['Calendar', 'calendar'],
       ['Tasks', 'tasks'],
       ['Notifications', 'notifications']
@@ -176,7 +177,7 @@ export const MODULES = [
         table: true,
         sortable: true
       },
-      { key: 'amount', label: 'Amount', type: 'number', table: true, sortable: true },
+      { key: 'amount', label: 'Amount', type: 'number', money: true, table: true, sortable: true },
       { key: 'currency', label: 'Currency', type: 'text' },
       { key: 'counterparty', label: 'Counterparty', type: 'text', table: true, searchable: true },
       { key: 'transaction_date', label: 'Date', type: 'date', table: true, sortable: true },
@@ -367,7 +368,7 @@ export const MODULES = [
       },
       { key: 'market', label: 'Market', type: 'text', table: true, searchable: true },
       { key: 'partner', label: 'Partner', type: 'text', table: true, searchable: true },
-      { key: 'estimated_value', label: 'Est. value', type: 'number', table: true, sortable: true },
+      { key: 'estimated_value', label: 'Est. value', type: 'number', money: true, table: true, sortable: true },
       { key: 'target_date', label: 'Target', type: 'date', table: true, sortable: true },
       { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
     ]
@@ -394,7 +395,7 @@ export const MODULES = [
         table: true,
         sortable: true
       },
-      { key: 'award_ceiling', label: 'Ceiling', type: 'number', table: true, sortable: true },
+      { key: 'award_ceiling', label: 'Ceiling', type: 'number', money: true, table: true, sortable: true },
       { key: 'open_date', label: 'Opens', type: 'date', sortable: true },
       { key: 'close_date', label: 'Closes', type: 'date', table: true, sortable: true },
       { key: 'fit_score', label: 'Fit', type: 'number', table: true, sortable: true },
@@ -424,7 +425,7 @@ export const MODULES = [
         table: true,
         sortable: true
       },
-      { key: 'requested_amount', label: 'Requested', type: 'number', table: true, sortable: true },
+      { key: 'requested_amount', label: 'Requested', type: 'number', money: true, table: true, sortable: true },
       { key: 'pi_name', label: 'PI', type: 'text', table: true, searchable: true },
       { key: 'submission_date', label: 'Submitted', type: 'date', table: true, sortable: true },
       { key: 'decision_date', label: 'Decision', type: 'date', sortable: true },
@@ -460,12 +461,115 @@ export const MODULES = [
         table: true,
         sortable: true
       },
-      { key: 'award_amount', label: 'Amount', type: 'number', table: true, sortable: true },
+      { key: 'award_amount', label: 'Amount', type: 'number', money: true, table: true, sortable: true },
       { key: 'pi_name', label: 'PI', type: 'text', table: true, searchable: true },
       { key: 'start_date', label: 'Start', type: 'date', sortable: true },
       { key: 'end_date', label: 'End', type: 'date', table: true, sortable: true },
       { key: 'next_report_due', label: 'Next report', type: 'date', table: true, sortable: true },
       { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
     ]
+  },
+  {
+    slug: 'tasks',
+    title: 'Tasks',
+    subtitle: 'Administrative tasks, deadlines and follow-ups.',
+    schema: 'administration',
+    table: 'tasks',
+    read: 'tasks.read',
+    write: 'tasks.write',
+    filters: ['task_status', 'priority'],
+    columns: [
+      { key: 'title', label: 'Title', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      {
+        key: 'task_type',
+        label: 'Type',
+        type: 'select',
+        options: ['general', 'compliance', 'filing', 'funding', 'review', 'other'],
+        table: true,
+        sortable: true
+      },
+      {
+        key: 'priority',
+        label: 'Priority',
+        type: 'select',
+        options: ['low', 'normal', 'high', 'urgent'],
+        table: true,
+        sortable: true
+      },
+      {
+        key: 'task_status',
+        label: 'Status',
+        type: 'select',
+        options: ['open', 'in_progress', 'blocked', 'done'],
+        table: true,
+        sortable: true
+      },
+      { key: 'assignee', label: 'Assignee', type: 'text', table: true, searchable: true },
+      { key: 'due_date', label: 'Due', type: 'date', table: true, sortable: true },
+      { key: 'related_module', label: 'Related', type: 'text', searchable: true },
+      { key: 'description', label: 'Description', type: 'textarea', searchable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'readiness-requirements',
+    title: 'Readiness Requirements',
+    subtitle: 'Configurable baseline and solicitation-specific grant requirements.',
+    schema: 'administration',
+    table: 'readiness_requirements',
+    read: 'readiness.read',
+    write: 'readiness.write',
+    filters: ['requirement_type'],
+    columns: [
+      { key: 'name', label: 'Requirement', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      {
+        key: 'requirement_type',
+        label: 'Type',
+        type: 'select',
+        options: ['document', 'registration', 'obligation', 'custom'],
+        table: true,
+        sortable: true
+      },
+      { key: 'reference_key', label: 'Checks (category / authority)', type: 'text', table: true, searchable: true },
+      { key: 'solicitation', label: 'Solicitation (blank = baseline)', type: 'text', table: true, searchable: true },
+      { key: 'category', label: 'Category', type: 'text', table: true },
+      { key: 'guidance', label: 'Guidance', type: 'textarea', searchable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'audit-logs',
+    title: 'Audit Logs',
+    subtitle: 'Read-only, append-only record of every administrative mutation and export.',
+    schema: 'administration',
+    table: 'audit_logs',
+    resource: 'administration.audit_logs',
+    read: 'audit.read',
+    readonly: true,
+    appendOnly: true,
+    filters: ['event_type'],
+    columns: [
+      { key: 'created_at', label: 'Time', type: 'datetime', table: true, sortable: true },
+      {
+        key: 'event_type',
+        label: 'Event',
+        type: 'select',
+        options: ['create', 'update', 'archive', 'restore', 'delete', 'export'],
+        table: true,
+        sortable: true,
+        searchable: true
+      },
+      { key: 'entity_schema', label: 'Schema', type: 'text', table: true },
+      { key: 'entity_table', label: 'Entity', type: 'text', table: true, sortable: true, searchable: true },
+      { key: 'entity_id', label: 'Record', type: 'text', table: true, searchable: true },
+      { key: 'actor_user_id', label: 'Actor', type: 'text', table: true, searchable: true },
+      { key: 'outcome', label: 'Outcome', type: 'text', table: true },
+      { key: 'before', label: 'Before', type: 'json' },
+      { key: 'after', label: 'After', type: 'json' }
+    ]
   }
 ];
+
+// Bespoke admin pages authored as static src/admin/*.html (not generated record
+// modules). Listed here so the build marks their nav links as live (not coming-soon).
+export const STATIC_ADMIN_PAGES = ['settings', 'grant-readiness'];

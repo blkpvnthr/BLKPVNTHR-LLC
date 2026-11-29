@@ -32,7 +32,7 @@
       "name": "Admin exports rate limit",
       "description": "Throttle export generation endpoints",
       "active": true,
-      "conditionGroup": [{ "conditions": [{ "type": "path", "op": "pre", "value": "/api/admin/exports" }] }],
+      "conditionGroup": [{ "conditions": [{ "type": "path", "op": "pre", "value": "/api/admin/export" }] }],
       "action": { "mitigate": { "action": "rate_limit", "rateLimit": { "algo": "fixed_window", "window": 60, "limit": 20, "keys": ["ip"], "action": "deny" }, "actionDuration": "60s" } }
     },
     {

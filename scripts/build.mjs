@@ -35,7 +35,7 @@ import {
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, PAGES } from '../src/data/site.mjs';
-import { MODULES, NAV } from '../src/data/admin-modules.mjs';
+import { MODULES, NAV, STATIC_ADMIN_PAGES } from '../src/data/admin-modules.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -239,7 +239,10 @@ function build() {
     // Nav + built-slug registry consumed by the shell.
     writeFileSync(
       join(OUT, 'admin', 'assets', 'modules.js'),
-      `window.__ADMIN_MODULES__ = ${JSON.stringify({ nav: NAV, built: MODULES.map((m) => m.slug) })};\n`
+      `window.__ADMIN_MODULES__ = ${JSON.stringify({
+        nav: NAV,
+        built: [...MODULES.map((m) => m.slug), ...(STATIC_ADMIN_PAGES || [])]
+      })};\n`
     );
     // One page per record module, generated from the shared template.
     for (const m of MODULES) {
@@ -247,6 +250,8 @@ function build() {
         resource: m.resource || `${m.schema}.${m.table}`,
         title: m.title,
         subtitle: m.subtitle,
+        readonly: !!m.readonly,
+        appendOnly: !!m.appendOnly,
         columns: m.columns,
         filters: (m.filters || []).map((k) => ({
           key: k,

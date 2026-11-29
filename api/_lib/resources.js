@@ -16,20 +16,37 @@ function buildRegistry() {
     // enforced server-side: filtered on read/export, injected on create, and
     // matched on update/archive so a scoped module can never touch another's rows.
     const key = m.resource || `${m.schema}.${m.table}`;
+    // Per-column type metadata so exports format money (fixed 2 decimals + true
+    // numeric cells, no float precision loss) and dates (YYYY-MM-DD) correctly.
+    // Append-only tables (e.g. audit_logs) have no status/updated_at/row_version/
+    // deleted_at; standard record tables do. Only reference columns that exist.
+    const stdCols = m.appendOnly
+      ? ['id', 'created_at']
+      : ['status', 'created_at', 'updated_at', 'row_version', 'id'];
+    const stdSortable = m.appendOnly ? ['created_at'] : ['created_at', 'updated_at'];
+    const types = { id: { type: 'text' }, created_at: { type: 'datetime' } };
+    if (!m.appendOnly) {
+      types.status = { type: 'text' };
+      types.updated_at = { type: 'datetime' };
+      types.row_version = { type: 'number' };
+    }
+    for (const c of m.columns) types[c.key] = { type: c.type || 'text', money: !!c.money };
+    const columns = [...fields];
+    for (const c of stdCols) if (!columns.includes(c)) columns.push(c);
     R[key] = {
       schema: m.schema,
       table: m.table,
       read: m.read,
       write: m.write,
       scope: m.scope || null,
-      columns: [...fields, 'status', 'created_at', 'updated_at', 'row_version', 'id'],
-      writable: fields,
+      readonly: !!m.readonly, // no create/update/archive (e.g. audit viewer)
+      appendOnly: !!m.appendOnly, // no deleted_at column → skip soft-delete filter
+      columns,
+      labels: Object.fromEntries(m.columns.map((c) => [c.key, c.label || c.key])),
+      types,
+      writable: m.readonly ? [] : fields,
       searchable: m.columns.filter((c) => c.searchable).map((c) => c.key),
-      sortable: [
-        'created_at',
-        'updated_at',
-        ...m.columns.filter((c) => c.sortable).map((c) => c.key)
-      ],
+      sortable: [...stdSortable, ...m.columns.filter((c) => c.sortable).map((c) => c.key)],
       defaultSort: { col: 'created_at', dir: 'desc' }
     };
   }

@@ -16,90 +16,19 @@
     />
     <link rel="stylesheet" href="/admin/assets/admin.css" />
     <script src="/admin/assets/env.js"></script>
+    <script src="/admin/assets/modules.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <div class="app" id="dash-root">
-      <aside class="side">
-        <div class="brand">
-          <img src="/assets/blkpvnthr-mark.png" alt="" width="30" height="30" decoding="async" />
-          <span class="brand-name">
-            BLKPVNTHR
-            <span class="brand-suffix">LLC</span>
-          </span>
-        </div>
-        <p class="side-nav">
-          Overview
-          <br />
-          Corporate
-          <br />
-          Research &amp; Development
-          <br />
-          Funding
-          <br />
-          Administration
-        </p>
-      </aside>
+    <a class="skip-link" href="#view">Skip to main content</a>
+    <div class="app">
+      <aside class="side" id="side"></aside>
       <div>
-        <header class="topbar">
-          <strong class="topbar-title">Dashboard</strong>
-          <span style="display: flex; align-items: center; gap: 16px">
-            <span id="status" class="status" aria-live="polite" style="margin-top: 0">
-              <span class="dot"></span>
-              <span>…</span>
-            </span>
-            <button
-              id="logout-btn"
-              type="button"
-              class="btn btn-secondary"
-              style="width: auto; padding: 0.5rem 1rem"
-            >
-              Sign out
-            </button>
-          </span>
-        </header>
-        <main id="main" class="main">
-          <div class="card" style="margin-bottom: 16px">
-            <p
-              class="muted mono"
-              style="font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px"
-            >
-              Signed in as
-            </p>
-            <p id="dash-who" style="margin: 0; font-weight: 600">…</p>
-          </div>
-          <div class="card">
-            <h1>Corporate Administration &amp; Grant Readiness</h1>
-            <p class="muted" style="margin-top: 10px">
-              Authentication and access control are live. Record modules — dashboard metrics, document vault,
-              financials, research programs, and funding — are being built on the shared database and
-              row-level-security layer.
-            </p>
-          </div>
-          <div class="card" style="margin-top: 16px; max-width: 460px">
-            <h2 style="font-size: 1rem; margin: 0 0 4px">Change password</h2>
-            <p class="muted" style="font-size: 0.8rem; margin: 0 0 14px">
-              Required before production use. Minimum 12 characters with upper/lower case, a digit and a
-              symbol.
-            </p>
-            <form id="pw-form" novalidate>
-              <div class="field">
-                <label for="pw-current">Current password</label>
-                <input id="pw-current" type="password" autocomplete="current-password" required />
-              </div>
-              <div class="field">
-                <label for="pw-new">New password</label>
-                <input id="pw-new" type="password" autocomplete="new-password" required />
-              </div>
-              <button class="btn btn-primary" type="submit" style="width: auto; padding: 0.55rem 1.1rem">
-                Update password
-              </button>
-              <p id="pw-notice" class="notice notice-info" hidden></p>
-            </form>
-          </div>
-        </main>
+        <header class="topbar" id="topbar"></header>
+        <main id="view" class="main" tabindex="-1"></main>
       </div>
     </div>
-    <script src="/admin/assets/app.js" defer></script>
+    <script src="/admin/assets/admin-api.js"></script>
+    <script src="/admin/assets/shell.js"></script>
+    <script src="/admin/assets/dashboard.js"></script>
   </body>
 </html>

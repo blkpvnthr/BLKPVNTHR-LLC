@@ -27,6 +27,13 @@
     if (type === 'date') return String(v).slice(0, 10);
     if (Array.isArray(v)) return v.length ? v.join(', ') : '—';
     if (type === 'datetime') return String(v).replace('T', ' ').slice(0, 16);
+    if (type === 'json' || typeof v === 'object') {
+      try {
+        return JSON.stringify(v);
+      } catch (e) {
+        return String(v);
+      }
+    }
     return String(v);
   }
 
@@ -45,6 +52,8 @@
       var tableCols = cfg.columns.filter(function (c) {
         return c.table;
       });
+      var readOnly = !!cfg.readonly; // audit viewer etc. — no create/edit/archive
+      var appendOnly = !!cfg.appendOnly; // no soft-delete column → no archived view
 
       var root = el('div');
       var head = el('div', { class: 'page-head' }, [
@@ -78,9 +87,19 @@
       addBtn.addEventListener('click', function () {
         openForm('create');
       });
-      var exportBtn = el('button', { class: 'btn btn-secondary', text: 'Export CSV' });
+      var exportSel = el('select', { class: 'dt-filter', 'aria-label': 'Export format' });
+      [
+        ['csv', 'CSV'],
+        ['xlsx', 'Excel'],
+        ['docx', 'Word']
+      ].forEach(function (o) {
+        exportSel.appendChild(el('option', { value: o[0], text: o[1] }));
+      });
+      var exportBtn = el('button', { class: 'btn btn-secondary', text: 'Export' });
       exportBtn.style.cssText = 'width:auto;padding:.5rem 1rem';
-      exportBtn.addEventListener('click', exportCsv);
+      exportBtn.addEventListener('click', function () {
+        exportAs(exportSel.value);
+      });
       var refreshBtn = el('button', { class: 'btn btn-secondary', text: 'Refresh' });
       refreshBtn.style.cssText = 'width:auto;padding:.5rem 1rem';
       refreshBtn.addEventListener('click', load);
@@ -103,7 +122,8 @@
       });
       archivedLbl.appendChild(archivedBox);
       archivedLbl.appendChild(document.createTextNode(' Show archived'));
-      toolbar.appendChild(addBtn);
+      if (!readOnly) toolbar.appendChild(addBtn);
+      toolbar.appendChild(exportSel);
       toolbar.appendChild(exportBtn);
       toolbar.appendChild(refreshBtn);
       toolbar.appendChild(search);
@@ -124,7 +144,7 @@
         });
         toolbar.appendChild(sel);
       });
-      toolbar.appendChild(archivedLbl);
+      if (!appendOnly) toolbar.appendChild(archivedLbl);
 
       // ---- data ----
       function qs() {
@@ -164,7 +184,9 @@
               class: 'muted',
               text: state.archived
                 ? 'No archived records.'
-                : 'No records yet. Use “Add new” to create one.'
+                : readOnly
+                  ? 'No records.'
+                  : 'No records yet. Use “Add new” to create one.'
             })
           );
           pager.textContent = '';
@@ -204,7 +226,7 @@
               openView(row);
             })
           );
-          if (!state.archived) {
+          if (!readOnly && !state.archived) {
             act.appendChild(
               mkAction('Edit', function () {
                 openForm('update', row);
@@ -215,7 +237,7 @@
                 doArchiveRestore('archive', row);
               })
             );
-          } else {
+          } else if (!readOnly && state.archived) {
             act.appendChild(
               mkAction('Restore', function () {
                 doArchiveRestore('restore', row);
@@ -277,10 +299,12 @@
           dl.appendChild(el('dt', { text: c.label }));
           dl.appendChild(el('dd', { text: fmt(row[c.key], c.type) }));
         });
-        dl.appendChild(el('dt', { text: 'Status' }));
-        dl.appendChild(el('dd', { text: row.status }));
-        dl.appendChild(el('dt', { text: 'Updated' }));
-        dl.appendChild(el('dd', { text: fmt(row.updated_at, 'datetime') }));
+        if (!appendOnly) {
+          dl.appendChild(el('dt', { text: 'Status' }));
+          dl.appendChild(el('dd', { text: row.status }));
+          dl.appendChild(el('dt', { text: 'Updated' }));
+          dl.appendChild(el('dd', { text: fmt(row.updated_at, 'datetime') }));
+        }
         box.appendChild(dl);
         var close = el('button', { class: 'btn btn-secondary', text: 'Close' });
         close.style.cssText = 'width:auto;padding:.5rem 1rem';
@@ -392,10 +416,10 @@
         } else if (r.status === 409) msg('warn', 'Record changed — refresh and retry.');
         else msg('err', action + ' failed.');
       }
-      function exportCsv() {
+      function exportAs(format) {
         var p = new URLSearchParams({
           resource: cfg.resource,
-          format: 'csv',
+          format: format || 'csv',
           dir: state.dir,
           archived: state.archived ? '1' : '0'
         });

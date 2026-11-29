@@ -55,7 +55,8 @@ async function list(req, res, supabase) {
     .schema(r.schema)
     .from(r.table)
     .select(r.columns.join(','), { count: 'exact' });
-  query = archived ? query.not('deleted_at', 'is', null) : query.is('deleted_at', null);
+  if (!r.appendOnly)
+    query = archived ? query.not('deleted_at', 'is', null) : query.is('deleted_at', null);
   if (r.scope) for (const [col, val] of Object.entries(r.scope)) query = query.eq(col, val);
 
   for (const [k, v] of url.searchParams.entries()) {
@@ -83,9 +84,18 @@ async function list(req, res, supabase) {
 }
 
 async function mutate(req, res, supabase, user) {
+  // App-layer write rate limit (server-fixed policy; see rl_hit hardening).
+  const { data: allowed } = await supabase.rpc('rl_hit', {
+    p_bucket: 'data:' + user.id,
+    p_limit: 120,
+    p_window_secs: 60
+  });
+  if (allowed === false) return json(res, 429, { error: 'rate_limited' });
+
   const body = await readJson(req);
   const r = getResource(body.resource);
   if (!r) return json(res, 404, { error: 'unknown_resource' });
+  if (r.readonly) return json(res, 403, { error: 'read_only_resource' });
 
   if (body.action === 'create') {
     const row = pick(body.values || {}, r.writable);
