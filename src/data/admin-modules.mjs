@@ -572,4 +572,4 @@ export const MODULES = [
 
 // Bespoke admin pages authored as static src/admin/*.html (not generated record
 // modules). Listed here so the build marks their nav links as live (not coming-soon).
-export const STATIC_ADMIN_PAGES = ['settings', 'grant-readiness'];
+export const STATIC_ADMIN_PAGES = ['settings', 'grant-readiness', 'document-vault'];
