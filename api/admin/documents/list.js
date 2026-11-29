@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   if (folderId === 'root') query = query.is('folder_id', null);
   else if (folderId && /^[0-9a-f-]{36}$/.test(folderId)) query = query.eq('folder_id', folderId);
   if (q) {
-    const safe = q.replace(/[,%()*]/g, ' ').trim();
+    const safe = q.replace(/[^A-Za-z0-9 _-]/g, ' ').trim(); // allowlist: no PostgREST filter metachars
     if (safe) query = query.or(`title.ilike.%${safe}%,original_filename.ilike.%${safe}%,category.ilike.%${safe}%`);
   }
   const from = (page - 1) * pageSize;

@@ -28,15 +28,21 @@ export default async function handler(req, res) {
   const { data: doc, error: le } = await supabase
     .schema('documents')
     .from('documents')
-    .select('id,version,storage_object_path,row_version')
+    .select('id,version,storage_object_path,pending_path,row_version')
     .eq('id', b.document_id)
     .maybeSingle();
   if (le || !doc) return json(res, 404, { error: 'document_not_found' });
 
-  const isRevision = b.path && b.path !== doc.storage_object_path;
+  // A revision is driven ONLY by the server-recorded pending_path (set by version.js);
+  // any client-supplied path is ignored to prevent arbitrary storage-path rebinding.
+  const isRevision = !!doc.pending_path;
+  const effectivePath = isRevision ? doc.pending_path : doc.storage_object_path;
   const newVersion = isRevision ? doc.version + 1 : doc.version;
   const patch = { sha256, file_size: size, verification_status: 'unverified', version: newVersion };
-  if (isRevision) patch.storage_object_path = b.path;
+  if (isRevision) {
+    patch.storage_object_path = doc.pending_path;
+    patch.pending_path = null;
+  }
 
   const { error: ue } = await supabase
     .schema('documents')
@@ -56,7 +62,7 @@ export default async function handler(req, res) {
       organization_id: ORG,
       document_id: doc.id,
       version: newVersion,
-      storage_object_path: isRevision ? b.path : doc.storage_object_path,
+      storage_object_path: effectivePath,
       sha256,
       file_size: size,
       notes: isRevision ? 'Revision' : 'Initial upload'

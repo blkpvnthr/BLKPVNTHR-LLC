@@ -9,9 +9,10 @@
 import { serverClient } from '../_lib/supabase.js';
 import { getResource } from '../_lib/resources.js';
 import { toCsv, toXlsx, toDocx, MIME } from '../_lib/exporters.js';
+import { toPdf } from '../_lib/pdf.js';
 
 const MAX_ROWS = 5000;
-const FORMATS = new Set(['csv', 'xlsx', 'docx']);
+const FORMATS = new Set(['csv', 'xlsx', 'docx', 'pdf']);
 
 function cell(type, raw) {
   if (raw === null || raw === undefined) return { v: '' };
@@ -124,7 +125,7 @@ export default async function handler(req, res) {
   // Search.
   const q = (url.searchParams.get('q') || '').trim();
   if (q && r.searchable.length) {
-    const safe = q.replace(/[,%()*]/g, ' ').trim();
+    const safe = q.replace(/[^A-Za-z0-9 _-]/g, ' ').trim(); // allowlist: no PostgREST filter metachars
     if (safe) query = query.or(r.searchable.map((c) => `${c}.ilike.%${safe}%`).join(','));
   }
   let sort = url.searchParams.get('sort');
@@ -143,10 +144,24 @@ export default async function handler(req, res) {
   const header = cols.map((c) => r.labels[c] || c);
   const matrix = rows.map((row) => cols.map((c) => cell(r.types[c] || { type: 'text' }, row[c])));
 
+  const scope = idsParam ? 'ids' : colsParam ? 'columns' : rangeCol ? 'date-range' : q ? 'search' : 'all';
   let body;
   if (format === 'csv') body = Buffer.from(toCsv(header, matrix), 'utf8');
   else if (format === 'xlsx') body = toXlsx(header, matrix);
-  else body = toDocx(`${r.table} export`, header, matrix);
+  else if (format === 'docx') body = toDocx(`${r.table} export`, header, matrix);
+  else
+    body = toPdf({
+      title: `${r.table.replace(/_/g, ' ')} — export`,
+      meta: [
+        { label: 'Generated', value: new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC' },
+        { label: 'Records', value: String(rows.length) + (truncated ? ' (truncated at ' + MAX_ROWS + ')' : '') },
+        { label: 'Scope', value: scope },
+        { label: 'Schema', value: `${r.schema}.${r.table}` }
+      ],
+      header,
+      rows: matrix,
+      confidentiality: 'Internal — BLKPVNTHR LLC'
+    });
 
   // Tamper-resistant audit via definer RPC (client INSERT on audit_logs is revoked).
   try {

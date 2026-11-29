@@ -91,7 +91,8 @@
       [
         ['csv', 'CSV'],
         ['xlsx', 'Excel'],
-        ['docx', 'Word']
+        ['docx', 'Word'],
+        ['pdf', 'PDF']
       ].forEach(function (o) {
         exportSel.appendChild(el('option', { value: o[0], text: o[1] }));
       });

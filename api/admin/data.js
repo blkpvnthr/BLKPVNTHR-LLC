@@ -66,7 +66,7 @@ async function list(req, res, supabase) {
     }
   }
   if (q) {
-    const safe = q.replace(/[,%()*]/g, ' ').trim();
+    const safe = q.replace(/[^A-Za-z0-9 _-]/g, ' ').trim(); // allowlist: no PostgREST filter metachars
     if (safe && r.searchable.length) {
       query = query.or(r.searchable.map((c) => `${c}.ilike.%${safe}%`).join(','));
     }

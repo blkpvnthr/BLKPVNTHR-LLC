@@ -41,8 +41,17 @@ export default async function handler(req, res) {
     console.error('[doc.version.signurl]', up.error.message);
     return json(res, 400, { error: 'upload_url_failed' });
   }
+  // Record the server-issued path so finalize can bind it without trusting the client.
+  const { error: pe } = await supabase
+    .schema('documents')
+    .from('documents')
+    .update({ pending_path: path })
+    .eq('id', doc.id);
+  if (pe) {
+    console.error('[doc.version.pending]', pe.message);
+    return json(res, 400, { error: 'version_failed' });
+  }
   return json(res, 200, {
-    path,
     token: up.data.token,
     signedUrl: up.data.signedUrl,
     next_version: doc.version + 1
