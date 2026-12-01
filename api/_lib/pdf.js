@@ -18,6 +18,77 @@ function fit(s, width, size) {
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 }
 
+// Word-wrap a paragraph to a max character width (Helvetica avg ~0.5em).
+function wrap(text, width, size) {
+  const max = Math.max(8, Math.floor(width / (size * 0.5)));
+  const out = [];
+  for (const rawLine of String(text == null ? '' : text).split(/\r?\n/)) {
+    if (rawLine === '') { out.push(''); continue; }
+    let line = '';
+    for (const word of rawLine.split(/\s+/)) {
+      if ((line + ' ' + word).trim().length <= max) line = (line ? line + ' ' : '') + word;
+      else { if (line) out.push(line); line = word.length > max ? word.slice(0, max) : word; }
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+/** Prose PDF: title + heading/body per section, word-wrapped, paginated. */
+export function toProsePdf(opts) {
+  const { title, sections = [], confidentiality = 'Internal — BLKPVNTHR LLC' } = opts;
+  const [W, H] = WIN.portrait;
+  const margin = 54;
+  const usable = W - margin * 2;
+  const lineH = 13, bodySize = 10, headSize = 13, titleSize = 17, footerY = margin - 10;
+  // Build a flat list of {text,size,bold} lines, then paginate.
+  const lines = [{ text: title, size: titleSize, bold: true }, { text: '', size: bodySize }];
+  for (const s of sections) {
+    lines.push({ text: s.title || s.section_key || '', size: headSize, bold: true });
+    for (const w of wrap(s.content, usable, bodySize)) lines.push({ text: w, size: bodySize });
+    lines.push({ text: '', size: bodySize });
+  }
+  const topY = H - margin;
+  const perPage = Math.floor((topY - (margin + 10)) / lineH);
+  const pages = [];
+  for (let i = 0; i < lines.length || pages.length === 0; i += perPage) pages.push(lines.slice(i, i + perPage));
+  const total = pages.length;
+
+  function esc(s) { return pdfEscape(s); }
+  function content(pageLines, idx) {
+    let y = topY, out = '';
+    for (const ln of pageLines) {
+      if (ln.text !== '') out += `BT /${ln.bold ? 'F2' : 'F1'} ${ln.size} Tf ${margin} ${y} Td (${esc(ln.text)}) Tj ET\n`;
+      y -= lineH;
+    }
+    out += `BT /F1 7 Tf ${margin} ${footerY} Td (BLKPVNTHR LLC · ${esc(confidentiality)} · Page ${idx + 1} of ${total}) Tj ET\n`;
+    return out;
+  }
+
+  const objects = [];
+  objects.push('<< /Type /Catalog /Pages 2 0 R >>');
+  let next = 5;
+  const pairs = [];
+  const kids = [];
+  for (let p = 0; p < total; p++) { const pn = next++, cn = next++; kids.push(pn); pairs.push({ pn, cn, c: content(pages[p], p) }); }
+  objects.push(`<< /Type /Pages /Kids [${kids.map((n) => n + ' 0 R').join(' ')}] /Count ${total} >>`);
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+  for (const pr of pairs) {
+    objects[pr.pn - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pr.cn} 0 R >>`;
+    objects[pr.cn - 1] = `<< /Length ${Buffer.byteLength(pr.c, 'latin1')} >>\nstream\n${pr.c}\nendstream`;
+  }
+  let out = '%PDF-1.4\n';
+  const offsets = [];
+  for (let n = 1; n <= objects.length; n++) { offsets[n] = Buffer.byteLength(out, 'latin1'); out += `${n} 0 obj\n${objects[n - 1]}\nendobj\n`; }
+  const xrefPos = Buffer.byteLength(out, 'latin1');
+  const count = objects.length + 1;
+  out += `xref\n0 ${count}\n0000000000 65535 f \n`;
+  for (let n = 1; n <= objects.length; n++) out += String(offsets[n]).padStart(10, '0') + ' 00000 n \n';
+  out += `trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+  return Buffer.from(out, 'latin1');
+}
+
 export function toPdf(opts) {
   const { title, meta = [], header = [], rows = [], landscape = header.length > 5, confidentiality = 'Internal' } = opts;
   const [W, H] = landscape ? WIN.landscape : WIN.portrait;
