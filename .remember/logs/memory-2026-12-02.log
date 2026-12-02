@@ -1,0 +1,10 @@
+07:10:00 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+07:10:00 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+07:10:00 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+07:10:00 [extract] 105 exchanges (3 human)
+07:10:01 [haiku] calling (branch: worktree-admin)
+07:10:43 [tokens] tokens: 9+0cache→5157out ($0.116428)
+07:10:43 [write] appended: ## 07:10 | worktree-admin
+07:10:43 [write] position → 2056
+07:10:43 [git-backup] removed per-slug .gitignore (legacy bootstrap artifact)
+07:10:43 [ndc] now.md → today-2026-12-02.md

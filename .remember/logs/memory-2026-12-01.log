@@ -181,3 +181,170 @@
 20:03:49 [write] position → 1624
 20:03:49 [git-backup] removed per-slug .gitignore (legacy bootstrap artifact)
 20:03:49 [ndc] now.md → today-2026-12-01.md
+20:03:49 [git-backup] committed .remember
+20:03:49 [ndc] running (PID 76305)
+20:03:50 [git-backup] push deferred (will retry next backup)
+20:04:19 [ndc] tokens: 9+21580cache→4688out ($0.042099)
+20:04:19 [ndc] 782→720b (-7%)
+20:04:49 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:05:04 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:05:17 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:05:50 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:06:27 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:06:43 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:07:09 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:07:23 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:07:23 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:07:24 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+20:07:24 [extract] 16 exchanges (0 human)
+20:07:24 [extract] 0 human msgs < 3, skip
+20:07:58 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:07:58 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:07:58 [cooldown] 34s < 120s, skip
+20:08:10 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:08:11 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:08:11 [cooldown] 47s < 120s, skip
+20:08:20 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:08:20 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:08:20 [cooldown] 56s < 120s, skip
+20:09:13 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:09:13 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:09:13 [cooldown] 109s < 120s, skip
+20:09:23 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:09:23 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:09:23 [cooldown] 119s < 120s, skip
+20:09:24 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:09:24 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:09:24 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+20:09:24 [extract] 26 exchanges (0 human)
+20:09:24 [extract] 0 human msgs < 3, skip
+20:10:05 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:10:06 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:10:06 [cooldown] 42s < 120s, skip
+20:10:27 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:10:28 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:10:28 [cooldown] 64s < 120s, skip
+20:10:48 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:20:11 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:20:11 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:20:11 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+20:20:12 [extract] 36 exchanges (1 human)
+20:20:12 [extract] 1 human msgs < 3, skip
+20:21:04 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:21:04 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:21:04 [cooldown] 52s < 120s, skip
+20:21:32 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:21:33 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:21:33 [cooldown] 81s < 120s, skip
+20:21:39 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:21:39 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:21:39 [cooldown] 87s < 120s, skip
+20:22:05 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:06 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:06 [cooldown] 114s < 120s, skip
+20:22:11 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:12 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:12 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+20:22:12 [extract] 44 exchanges (1 human)
+20:22:12 [extract] 1 human msgs < 3, skip
+20:22:20 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:20 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:20 [cooldown] 8s < 120s, skip
+20:22:58 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:59 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:22:59 [cooldown] 47s < 120s, skip
+20:23:05 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:06 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:06 [cooldown] 54s < 120s, skip
+20:23:16 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:17 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:17 [cooldown] 65s < 120s, skip
+20:23:28 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:29 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:29 [cooldown] 77s < 120s, skip
+20:23:41 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:42 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:42 [cooldown] 90s < 120s, skip
+20:23:48 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:48 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:23:48 [cooldown] 96s < 120s, skip
+20:24:05 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:24:06 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:24:06 [cooldown] 114s < 120s, skip
+20:24:30 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:24:31 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:24:31 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+20:24:31 [extract] 59 exchanges (1 human)
+20:24:31 [extract] 1 human msgs < 3, skip
+20:24:54 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:24:55 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:24:55 [cooldown] 24s < 120s, skip
+20:25:13 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:25:13 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:25:13 [cooldown] 42s < 120s, skip
+20:25:27 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:25:28 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+20:25:28 [cooldown] 57s < 120s, skip
+21:05:41 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:05:41 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:05:41 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+21:05:41 [extract] 69 exchanges (2 human)
+21:05:41 [extract] 2 human msgs < 3, skip
+21:06:22 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:06:23 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:06:23 [cooldown] 42s < 120s, skip
+21:06:37 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:06:38 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:06:38 [cooldown] 57s < 120s, skip
+21:07:22 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:07:23 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:07:23 [cooldown] 102s < 120s, skip
+21:07:32 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:07:32 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:07:32 [cooldown] 111s < 120s, skip
+21:07:45 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:07:46 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:07:46 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+21:07:46 [extract] 79 exchanges (2 human)
+21:07:46 [extract] 2 human msgs < 3, skip
+21:08:08 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:08:08 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:08:08 [cooldown] 22s < 120s, skip
+21:08:20 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:08:20 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:08:20 [cooldown] 34s < 120s, skip
+21:09:01 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:02 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:02 [cooldown] 76s < 120s, skip
+21:09:08 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:09 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:09 [cooldown] 83s < 120s, skip
+21:09:10 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:11 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:11 [cooldown] 85s < 120s, skip
+21:09:24 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:24 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:24 [cooldown] 98s < 120s, skip
+21:09:34 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:34 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:09:34 [cooldown] 108s < 120s, skip
+21:10:18 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:10:19 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:10:19 [extract] session f00babdb-39e9-4600-92fa-9a4d62875881
+21:10:19 [extract] 91 exchanges (2 human)
+21:10:19 [extract] 2 human msgs < 3, skip
+21:10:35 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:10:36 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:10:36 [cooldown] 17s < 120s, skip
+21:10:46 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:10:46 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:10:46 [cooldown] 27s < 120s, skip
+21:11:00 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:11:01 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:11:01 [cooldown] 42s < 120s, skip
+21:11:20 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:11:21 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:11:21 [cooldown] 62s < 120s, skip
+21:11:34 [hook] post-tool: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:11:35 [hook] save-session: PROJECT_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.claude/worktrees/admin PIPELINE_DIR=/Users/blkpvnthr/.claude/plugins/cache/claude-plugins-official/remember/0.8.3 PYTHON=python3 REMEMBER_DIR=/Users/blkpvnthr/Desktop/BLKPVNTHR LLC/.remember
+21:11:35 [cooldown] 76s < 120s, skip
