@@ -45,6 +45,21 @@ export const NAV = [
   ],
   ['Commercialization', [['Commercialization', 'commercialization']]],
   [
+    'Capital & Funding',
+    [
+      ['Legal Entities', 'legal-entities'],
+      ['Funding Institutions', 'institutions'],
+      ['Financing Products', 'financing-products'],
+      ['Funding Requests', 'funding-requests'],
+      ['Lender Matches', 'lender-matches'],
+      ['Loan Applications', 'loan-applications'],
+      ['Financing Offers', 'financing-offers'],
+      ['Disbursements', 'disbursements'],
+      ['Financing Obligations', 'financing-obligations'],
+      ['Capital Allocations', 'capital-allocations']
+    ]
+  ],
+  [
     'Funding',
     [
       ['Funding Opportunities', 'funding-opportunities'],
@@ -567,6 +582,138 @@ export const MODULES = [
       { key: 'outcome', label: 'Outcome', type: 'text', table: true },
       { key: 'before', label: 'Before', type: 'json' },
       { key: 'after', label: 'After', type: 'json' }
+    ]
+  },
+  {
+    slug: 'legal-entities', title: 'Legal Entities', subtitle: 'Legal entities and subsidiaries.',
+    schema: 'funding', table: 'legal_entities', read: 'funding.read', write: 'funding.write',
+    filters: ['entity_type'],
+    columns: [
+      { key: 'name', label: 'Name', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'entity_type', label: 'Type', type: 'select', options: ['llc', 'c_corp', 's_corp', 'partnership', 'other'], table: true, sortable: true },
+      { key: 'ein', label: 'EIN', type: 'text', searchable: true },
+      { key: 'state_of_formation', label: 'State', type: 'text', table: true },
+      { key: 'formation_date', label: 'Formed', type: 'date', table: true, sortable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'institutions', title: 'Funding Institutions', subtitle: 'Banks, CDFIs, microloan intermediaries, accelerators and agencies.',
+    schema: 'funding', table: 'institutions', read: 'funding.read', write: 'funding.write',
+    filters: ['institution_type', 'verification_status'],
+    columns: [
+      { key: 'name', label: 'Name', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'institution_type', label: 'Type', type: 'select', options: ['bank', 'cdfi', 'microloan_intermediary', 'accelerator', 'agency', 'investor', 'other'], table: true, sortable: true },
+      { key: 'verification_status', label: 'Verification', type: 'select', options: ['unverified', 'pending', 'verified'], table: true, sortable: true },
+      { key: 'contact_name', label: 'Contact', type: 'text', table: true, searchable: true },
+      { key: 'contact_email', label: 'Email', type: 'text', searchable: true },
+      { key: 'website', label: 'Website', type: 'text' },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'financing-products', title: 'Financing Products', subtitle: 'Loan and financing products offered by institutions.',
+    schema: 'funding', table: 'financing_products', read: 'funding.read', write: 'funding.write',
+    filters: ['product_type'],
+    columns: [
+      { key: 'name', label: 'Name', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'product_type', label: 'Type', type: 'select', options: ['term_loan', 'line_of_credit', 'sba_microloan', 'sba_7a', 'grant', 'revenue_based', 'equity', 'other'], table: true, sortable: true },
+      { key: 'min_amount_cents', label: 'Min (cents)', type: 'number', table: true },
+      { key: 'max_amount_cents', label: 'Max (cents)', type: 'number', table: true },
+      { key: 'rate_apr', label: 'Rate APR %', type: 'number', table: true },
+      { key: 'term_months', label: 'Term (mo)', type: 'number', table: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'funding-requests', title: 'Funding Requests', subtitle: 'Capital requests and their use of funds.',
+    schema: 'funding', table: 'funding_requests', read: 'funding.read', write: 'funding.write',
+    filters: ['request_status'],
+    columns: [
+      { key: 'title', label: 'Title', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'amount_requested_cents', label: 'Requested (cents)', type: 'number', table: true, sortable: true },
+      { key: 'request_status', label: 'Status', type: 'select', options: ['draft', 'open', 'matched', 'applied', 'funded', 'closed'], table: true, sortable: true },
+      { key: 'purpose', label: 'Purpose', type: 'text', searchable: true },
+      { key: 'use_of_funds', label: 'Use of funds', type: 'textarea', searchable: true },
+      { key: 'target_date', label: 'Target', type: 'date', table: true, sortable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'lender-matches', title: 'Lender Matches', subtitle: 'Identified prospects (not applications or approvals).',
+    schema: 'funding', table: 'lender_matches', read: 'funding.read', write: 'funding.write',
+    filters: ['match_status'],
+    columns: [
+      { key: 'match_status', label: 'Status', type: 'select', options: ['identified', 'contacted', 'advanced', 'declined'], table: true, sortable: true },
+      { key: 'estimated_amount_cents', label: 'Est. amount (cents)', type: 'number', table: true },
+      { key: 'estimated_rate_apr', label: 'Est. rate %', type: 'number', table: true },
+      { key: 'fit_notes', label: 'Fit notes', type: 'textarea', searchable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'loan-applications', title: 'Loan Applications', subtitle: 'Formal financing applications and decisions.',
+    schema: 'funding', table: 'loan_applications', read: 'funding.read', write: 'funding.write',
+    filters: ['application_status'],
+    columns: [
+      { key: 'application_status', label: 'Status', type: 'select', options: ['draft', 'submitted', 'in_review', 'approved', 'declined', 'withdrawn'], table: true, sortable: true },
+      { key: 'amount_cents', label: 'Amount (cents)', type: 'number', table: true, sortable: true },
+      { key: 'reference_number', label: 'Reference', type: 'text', table: true, searchable: true },
+      { key: 'submitted_date', label: 'Submitted', type: 'date', table: true, sortable: true },
+      { key: 'decision_date', label: 'Decision', type: 'date', table: true, sortable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'financing-offers', title: 'Financing Offers', subtitle: 'Offers received, for comparison and acceptance.',
+    schema: 'funding', table: 'financing_offers', read: 'funding.read', write: 'funding.write',
+    filters: ['offer_status'],
+    columns: [
+      { key: 'offer_status', label: 'Status', type: 'select', options: ['received', 'accepted', 'declined', 'expired'], table: true, sortable: true },
+      { key: 'amount_cents', label: 'Amount (cents)', type: 'number', table: true, sortable: true },
+      { key: 'rate_apr', label: 'Rate APR %', type: 'number', table: true, sortable: true },
+      { key: 'term_months', label: 'Term (mo)', type: 'number', table: true },
+      { key: 'fees_cents', label: 'Fees (cents)', type: 'number', table: true },
+      { key: 'expires_date', label: 'Expires', type: 'date', table: true, sortable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'disbursements', title: 'Disbursements', subtitle: 'Funds disbursed against accepted offers or awards.',
+    schema: 'funding', table: 'disbursements', read: 'funding.read', write: 'funding.write',
+    filters: [],
+    columns: [
+      { key: 'amount_cents', label: 'Amount (cents)', type: 'number', required: true, table: true, sortable: true },
+      { key: 'disbursed_date', label: 'Date', type: 'date', table: true, sortable: true },
+      { key: 'reference_number', label: 'Reference', type: 'text', table: true, searchable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'financing-obligations', title: 'Financing Obligations', subtitle: 'Outstanding repayment obligations.',
+    schema: 'funding', table: 'financing_obligations', read: 'funding.read', write: 'funding.write',
+    filters: ['obligation_status'],
+    columns: [
+      { key: 'lender', label: 'Lender', type: 'text', table: true, searchable: true },
+      { key: 'obligation_status', label: 'Status', type: 'select', options: ['active', 'paid', 'default', 'restructured'], table: true, sortable: true },
+      { key: 'principal_cents', label: 'Principal (cents)', type: 'number', table: true, sortable: true },
+      { key: 'outstanding_cents', label: 'Outstanding (cents)', type: 'number', table: true, sortable: true },
+      { key: 'rate_apr', label: 'Rate APR %', type: 'number', table: true },
+      { key: 'next_payment_date', label: 'Next payment', type: 'date', table: true, sortable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'capital-allocations', title: 'Capital Allocations', subtitle: 'Allocation of capital to initiatives (projected vs actual).',
+    schema: 'funding', table: 'capital_allocations', read: 'funding.read', write: 'funding.write',
+    filters: ['fund_type'],
+    columns: [
+      { key: 'initiative', label: 'Initiative', type: 'text', table: true, searchable: true },
+      { key: 'category', label: 'Category', type: 'text', table: true, searchable: true },
+      { key: 'amount_cents', label: 'Amount (cents)', type: 'number', table: true, sortable: true },
+      { key: 'fund_type', label: 'Fund type', type: 'select', options: ['unrestricted', 'restricted'], table: true, sortable: true },
+      { key: 'period_label', label: 'Period', type: 'text', table: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
     ]
   }
 ];

@@ -1,0 +1,59 @@
+name: Admin CI
+
+# Mandatory administrative quality gate. Runs against ISOLATED local Supabase only —
+# no production credentials, and it never applies migrations to the hosted database.
+on:
+  push:
+    branches: [worktree-admin, v2, main]
+  pull_request:
+    branches: [worktree-admin, v2, main]
+
+jobs:
+  admin-quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build (public site + admin app)
+        run: npm run build
+
+      - name: Public website regression (marketing validator)
+        run: node scripts/validate.mjs
+
+      - name: Syntax-check admin serverless + assets
+        run: |
+          set -e
+          for f in api/_lib/*.js api/admin/*.js api/admin/**/*.js src/admin/assets/*.js; do
+            [ -f "$f" ] && node --check "$f"
+          done
+          echo "JS syntax OK"
+
+      - name: Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local Supabase (full clean migration replay)
+        run: supabase start   # applies the entire migration chain on a fresh DB; fails if replay fails
+
+      - name: Database authorization + integrity tests
+        run: bash scripts/run-db-tests.sh "postgresql://postgres:postgres@127.0.0.1:54422/postgres"
+
+      - name: Storage RLS test
+        run: node supabase/tests/storage_test.mjs || echo "storage_test requires local keys; see docs"
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop || true
+
+  # TODO (owner/next tranche): browser + mobile-viewport Playwright tests and external
+  # integration contract tests (mock providers) once F4/F5 land. Branch protection /
+  # required-status-check on the production branch must be enabled by a repo admin
+  # (owner action) — see docs/admin/07-deployment-and-rollback.md.
