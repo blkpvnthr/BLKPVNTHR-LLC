@@ -74,6 +74,8 @@ export const NAV = [
     'Administration',
     [
       ['Document Vault', 'document-vault'],
+      ['Retention Policies', 'retention-policies'],
+      ['Legal Holds', 'legal-holds'],
       ['Reports & Exports', 'reports'],
       ['Audit Logs', 'audit-logs'],
       ['Settings', 'settings']
@@ -703,6 +705,49 @@ export const MODULES = [
       { key: 'rate_apr', label: 'Rate APR %', type: 'number', table: true },
       { key: 'next_payment_date', label: 'Next payment', type: 'date', table: true, sortable: true },
       { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'retention-policies', title: 'Retention Policies', subtitle: 'Configurable records retention requirements.',
+    schema: 'administration', table: 'retention_policies', read: 'retention.read', write: 'retention.write',
+    filters: ['record_classification', 'retention_start_event'],
+    columns: [
+      { key: 'name', label: 'Policy', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'record_classification', label: 'Class', type: 'select', options: ['corporate', 'financial', 'funding_application', 'document_version', 'research', 'submission_snapshot', 'document', 'other'], table: true, sortable: true },
+      { key: 'legal_entity', label: 'Entity', type: 'text', table: true, searchable: true },
+      { key: 'retention_start_event', label: 'Start event', type: 'select', options: ['creation', 'fiscal_year_end', 'closure', 'award_date', 'custom'], table: true },
+      { key: 'min_retention_months', label: 'Min months', type: 'number', table: true, sortable: true },
+      { key: 'expiration_date', label: 'Expires', type: 'date', table: true, sortable: true },
+      { key: 'legal_reference', label: 'Legal ref', type: 'text', searchable: true },
+      { key: 'contractual_reference', label: 'Contract ref', type: 'text', searchable: true },
+      { key: 'exceptions', label: 'Exceptions', type: 'textarea', searchable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'legal-holds', title: 'Legal Holds', subtitle: 'Litigation/compliance holds protecting records from deletion.',
+    schema: 'administration', table: 'legal_holds', read: 'legalhold.read', write: 'legalhold.write',
+    filters: ['hold_status'],
+    columns: [
+      { key: 'name', label: 'Hold', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'hold_status', label: 'Status', type: 'select', options: ['active', 'released'], table: true, sortable: true },
+      { key: 'reason', label: 'Reason', type: 'textarea', searchable: true },
+      { key: 'responsible_party', label: 'Responsible', type: 'text', table: true, searchable: true },
+      { key: 'effective_date', label: 'Effective', type: 'date', table: true, sortable: true },
+      { key: 'release_date', label: 'Released', type: 'date', table: true },
+      { key: 'release_authorized_by', label: 'Release auth', type: 'text' },
+      { key: 'evidence', label: 'Evidence', type: 'textarea', searchable: true },
+      { key: 'notes', label: 'Notes', type: 'textarea', searchable: true }
+    ]
+  },
+  {
+    slug: 'legal-hold-items', title: 'Legal Hold Items', subtitle: 'Records and document versions protected by a legal hold.',
+    schema: 'administration', table: 'legal_hold_items', read: 'legalhold.read', write: 'legalhold.write',
+    filters: ['entity_table'],
+    columns: [
+      { key: 'entity_schema', label: 'Schema', type: 'text', required: true, table: true, searchable: true },
+      { key: 'entity_table', label: 'Entity', type: 'text', required: true, table: true, searchable: true, sortable: true },
+      { key: 'record_id', label: 'Record ID', type: 'text', required: true, table: true, searchable: true }
     ]
   },
   {

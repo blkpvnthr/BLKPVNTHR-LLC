@@ -8,6 +8,7 @@ DB="${1:-postgresql://postgres:postgres@127.0.0.1:54422/postgres}"
 TESTS=(
   supabase/tests/authz_test.sql
   supabase/tests/capital_invariants_test.sql
+  supabase/tests/retention_test.sql
 )
 fail=0
 for t in "${TESTS[@]}"; do

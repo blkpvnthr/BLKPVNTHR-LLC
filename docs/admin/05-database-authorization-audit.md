@@ -83,6 +83,43 @@ Verified: the DataTables gateway (`api/admin/data.js`) and document/funding upda
 - **Implemented + locally verified:** Findings 1–7, optimistic concurrency.
 - **Remaining (next tranche):** full retention-policy + legal-hold tables and the owner-authorized physical-deletion workflow (permission + policy scaffolding in place: `documents.delete`); integrating these tests into the GitHub Actions CI gate (F6); further audit-redaction for nested/related-table exposure.
 
+## F7 records governance (migration 20261202120000) — local-validated
+
+| Control | Implementation | Test |
+|---|---|---|
+| Retention policies | `administration.retention_policies` (classification, legal entity, start event, min months, expiration, legal/contractual refs, approval, exceptions) + module | H4 (unexpired retention blocks purge) |
+| Legal holds | `administration.legal_holds` + `legal_hold_items` + modules; `private.is_under_legal_hold()` | H1/H2 |
+| Legal-hold enforcement | `administration.tg_legal_hold_guard` BEFORE UPDATE on documents/financial/funding_applications blocks archive of a held record (reusable fn for any table) | H1 (hold blocks archive) |
+| Controlled purge | `public.validate_purge()` (retention + hold + deps) + `public.execute_document_purge()` (purge.execute + MFA, atomic re-check) + `api/admin/documents/purge.js` (then Storage API removal) | H2/H3/P1/P2 |
+| Permission separation | documents.write ≠ documents.delete ≠ purge.execute; retention.*/legalhold.* | grants |
+| Concurrency | execute_document_purge re-validates holds in-txn before deleting; DB row deleted before Storage removal | design |
+
+New permissions: `retention.read/write`, `legalhold.read/write`, `purge.execute` (owner; admin manages retention/holds; auditor reads).
+
+## Financial-RPC security qualification (§ capital_dashboard / financing_scenarios)
+
+- `public.capital_dashboard()` — **SECURITY INVOKER** (CF1), **not anon-executable** (CF2), granted to `authenticated` only; all aggregates RLS-scoped to the caller's org; no service-role bypass; metrics kept distinct (requested/approved/awarded/disbursed), competing offers never summed as commitments.
+- `funding.financing_scenarios` — RLS enabled + **forced** (CF3); `organization_id` **not updatable** by authenticated (CF4, column grant → no cross-org transfer); server-generated attribution; optimistic concurrency via row_version.
+
+## Test inventory & reconciliation (§5)
+
+Version-controlled tests (run via `scripts/run-db-tests.sh` + `node supabase/tests/finance_test.mjs`):
+
+| File | Checks | Covers |
+|---|---|---|
+| `supabase/tests/authz_test.sql` | 11 (T1–T12, T5 n/a) | column grants, attribution forgery, id/org immutability, membership rank/final-owner, document-version immutability, storage-delete separation, audit redaction, account deletion |
+| `supabase/tests/capital_invariants_test.sql` | 6 | seed integrity, non-negative/outstanding≤principal, bigint cents |
+| `supabase/tests/retention_test.sql` | 10 | retention/legal-hold/purge + financial-RPC qualification |
+| `supabase/tests/finance_test.mjs` | 26 | amortization/DSCR/runway/break-even/projection/scenarios |
+| `supabase/tests/rls_test.sql`, `storage_test.mjs` | pre-existing | RLS + Storage RLS |
+
+**Count reconciliation:** the earlier "12 authz + 6 capital" and the later "16 combined" both referred to the SQL suite at different points; authz is **11** named checks (the sequence skips T5) + capital **6** = 17 SQL assertions, now **27** SQL (authz 11 + capital 6 + retention 10) plus **26** finance-engine assertions. No coverage was removed — only added. This table is the authoritative inventory.
+
+## Migration validation (§5): clean + incremental
+
+- **Clean install:** `supabase db reset` replays all **27** migrations on an empty DB (green).
+- **Incremental upgrade:** `scripts/test-incremental-migration.sh` resets to the hosted baseline (through `document_pending_path`), seeds representative records, applies the **6 pending** migrations, and verifies **existing data is preserved** + new objects present — demonstrating the hosted upgrade is data-safe. **PASS** (pre=post row counts; charter preserved; legal_holds + capital_dashboard present).
+
 ## Production compatibility assessment
 
 All changes are additive or privilege-tightening and were validated against a clean full-chain local replay plus positive regressions (CRUD, archive/restore, Document Vault, funding workspace) — **7/7 pass**. The hosted production frontend (`main` @ older build) only writes business columns and server-managed fields, all of which remain permitted. **This migration has NOT been applied to the hosted database; applying it requires explicit owner authorization.** Recommended order on authorization: snapshot/`pg_dump` → apply on a low-traffic window → re-run the negative suite against hosted with a synthetic test org → monitor advisors.

@@ -16,7 +16,12 @@ Hosted's latest applied migration is `document_pending_path` (version `202611290
 | 2 | `20261129150000_authz_hardening.sql` | all record tables, `tg_audit_columns`, `tg_membership_guard`, storage policy | F7 column-level grants, attribution/immutability triggers, membership guard, storage-delete separation, audit redaction |
 | 3 | `20261129160000_capital_funding.sql` | `apply_record_table` | Capital & Funding 10 entities + synthetic $20k seed |
 
-All three replay cleanly in sequence on a fresh local DB (full-chain `supabase db reset` verified). Apply **in this order** (they are timestamp-ordered).
+All replay cleanly in sequence on a fresh local DB (full-chain `supabase db reset` verified). Apply **in timestamp order**.
+
+**UPDATE — pending hosted migrations is now SIX** (hosted still through `document_pending_path`):
+1. `20261129140000_funding_workspace` · 2. `20261129150000_authz_hardening` · 3. `20261129160000_capital_funding` · 4. `20261129170000_capital_seed_correction` · 5. `20261129180000_financial_workspace` · 6. `20261202120000_records_governance`.
+
+**Incremental-upgrade validation (data-safe):** `scripts/test-incremental-migration.sh` resets to the hosted baseline, seeds representative existing records, applies all six pending migrations, and verifies existing data is preserved + new objects (legal_holds, capital_dashboard) present — **PASS**. This complements the clean-install replay: the hosted upgrade will not lose corporate records. (The authz_hardening column-grant/trigger changes apply to already-populated tables without data loss; the rest are additive.)
 
 ## 3. Production-frontend compatibility with F7 restricted privileges
 
