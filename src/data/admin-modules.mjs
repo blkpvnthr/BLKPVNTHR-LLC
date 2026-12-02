@@ -644,7 +644,7 @@ export const MODULES = [
     schema: 'funding', table: 'lender_matches', read: 'funding.read', write: 'funding.write',
     filters: ['match_status'],
     columns: [
-      { key: 'match_status', label: 'Status', type: 'select', options: ['identified', 'contacted', 'advanced', 'declined'], table: true, sortable: true },
+      { key: 'match_status', label: 'Status', type: 'select', options: ['identified', 'lender_matched', 'contacted', 'advanced', 'declined'], table: true, sortable: true },
       { key: 'estimated_amount_cents', label: 'Est. amount (cents)', type: 'number', table: true },
       { key: 'estimated_rate_apr', label: 'Est. rate %', type: 'number', table: true },
       { key: 'fit_notes', label: 'Fit notes', type: 'textarea', searchable: true },

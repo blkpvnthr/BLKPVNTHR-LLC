@@ -46,6 +46,13 @@ seed $20k request present; 2 lender matches (identified); institutions unverifie
 - **Requires owner authorization:** applying the migration to the hosted DB; the 7 intermediary identities.
 - **Not implemented (next tranche):** amortization schedules, loan comparison/ranking UI, repayment schedule generation, financial projections/version history, government-contract/accelerator/partnership/funding-intelligence modules, a consolidated capital dashboard rollup. These extend the same framework.
 
+## Update — owner records corrected + financial engine (migration 20261129170000)
+
+- **Seven SBA Microloan intermediaries seeded** (owner-provided, identified, pending independent verification; unsupported terms/limits/eligibility/contact left NULL): Latino Economic Development Center, Washington Area Community Investment Fund, ECDC Enterprise Development Group, Partner Community Capital, Life Asset, Ascendus, Maryland Capital Enterprises. Source: SBA microlender list (MD).
+- **Northeast Bank + Ready Capital** lender matches set to `match_status = 'lender_matched'` reflecting the owner's **SBA Lender Match** referral event — explicitly *not* an application, preapproval, or approved financing. Single $20,000 request retained, linked to both.
+- **Provenance separation:** a read-only `source` column (`owner_provided` default; not user-writable via the gateway) distinguishes owner business records from synthetic test fixtures.
+- **Financial computation engine** (`api/_lib/finance.js`, **26/26 tests** in `supabase/tests/finance_test.mjs`): decimal-safe integer-cents amortization (fixed-rate, interest-only, deferment w/ capitalization, extra principal, exact final-payment rounding), debt service, net proceeds, total borrowing cost, DSCR, runway, break-even, cash-flow projection, and conservative/baseline/growth scenarios (horizons 12/24/36/60). Illustrative unless derived from verified contractual terms.
+
 ## Not a financial action
 
 No test or seed creates a real obligation, authorizes a credit inquiry, or submits an external application. Lender matches are prospect records only.

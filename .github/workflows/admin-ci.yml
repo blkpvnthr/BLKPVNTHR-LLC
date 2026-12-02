@@ -35,6 +35,9 @@ jobs:
           done
           echo "JS syntax OK"
 
+      - name: Financial computation engine tests
+        run: node supabase/tests/finance_test.mjs
+
       - name: Supabase CLI
         uses: supabase/setup-cli@v1
         with:

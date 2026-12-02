@@ -5,10 +5,11 @@ begin
   -- Seed presence (idempotent seed from the capital_funding migration).
   res := res || format('SEED $20k request present: %s',
     case when exists (select 1 from funding.funding_requests where amount_requested_cents = 2000000 and request_status='open') then 'PASS' else 'FAIL' end) || E'\n';
-  res := res || format('SEED 2 lender matches (identified, not applications): %s',
-    case when (select count(*) from funding.lender_matches where match_status='identified') >= 2 then 'PASS' else 'FAIL' end) || E'\n';
-  res := res || format('SEED institutions unverified: %s',
-    case when not exists (select 1 from funding.institutions where id::text like '0b1c0003%' and verification_status <> 'unverified') then 'PASS' else 'FAIL' end) || E'\n';
+  res := res || format('SEED 2 SBA lender-match events (not applications/approvals): %s',
+    case when (select count(*) from funding.lender_matches where match_status='lender_matched') >= 2 then 'PASS' else 'FAIL' end) || E'\n';
+  res := res || format('SEED institutions unverified (incl. 7 microloan intermediaries): %s',
+    case when not exists (select 1 from funding.institutions where id::text like '0b1c0003%' and verification_status <> 'unverified')
+          and (select count(*) from funding.institutions where institution_type='microloan_intermediary') = 7 then 'PASS' else 'FAIL' end) || E'\n';
 
   -- Invariant: non-negative requested amount.
   denied := false;
