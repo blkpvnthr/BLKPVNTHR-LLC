@@ -47,6 +47,8 @@ export const NAV = [
   [
     'Capital & Funding',
     [
+      ['Capital Dashboard', 'capital-dashboard'],
+      ['Financing Comparison', 'financing-compare'],
       ['Legal Entities', 'legal-entities'],
       ['Funding Institutions', 'institutions'],
       ['Financing Products', 'financing-products'],
@@ -720,4 +722,4 @@ export const MODULES = [
 
 // Bespoke admin pages authored as static src/admin/*.html (not generated record
 // modules). Listed here so the build marks their nav links as live (not coming-soon).
-export const STATIC_ADMIN_PAGES = ['settings', 'grant-readiness', 'document-vault', 'application-workspace'];
+export const STATIC_ADMIN_PAGES = ['settings', 'grant-readiness', 'document-vault', 'application-workspace', 'capital-dashboard', 'financing-compare'];
