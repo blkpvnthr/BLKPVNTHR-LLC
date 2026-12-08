@@ -141,7 +141,7 @@ export const PAGES = [
     body: 'strix.html',
     title: 'STRIX — Flagship Research Initiative — BLKPVNTHR LLC',
     description:
-      'STRIX is a research-stage platform investigating independently verifiable, temporally relevant, evidence-supported, and reproducible conclusions.',
+      'STRIX is an evidence-grounded research prototype for independently verifiable, temporally aware, and reproducible conclusions over governed institutional sources.',
     sitemap: { changefreq: 'monthly', priority: 0.9 }
   },
   {
