@@ -1965,6 +1965,79 @@ hr {
 }
 
 /* --------------------------------------------------------------------------
+   19b. STRIX research page — capability status + recorded-execution transcript
+   Additive; uses existing tokens only, so the contrast gate and print
+   token-repointing apply unchanged.
+   -------------------------------------------------------------------------- */
+
+/* Card header that pairs an index label with a maturity status pill. */
+.cap-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Maturity variants of the shared .status pill. Accent is the functional
+   "implemented" signal; partial and proposed step down in emphasis. */
+.status-impl {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.status-partial {
+  color: var(--ink-muted);
+  border-color: var(--line-strong);
+}
+
+.status-proposed {
+  color: var(--ink-faint);
+  border-color: var(--line);
+}
+
+/* Recorded prototype execution, shown as a monospace transcript. */
+.transcript {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--panel-2);
+  overflow: hidden;
+}
+
+.transcript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.transcript pre {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--ink-muted);
+  white-space: pre;
+}
+
+.transcript .t-ink {
+  color: var(--ink);
+}
+
+.transcript .t-ok {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
    20. Print
    -------------------------------------------------------------------------- */
 

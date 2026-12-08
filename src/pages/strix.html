@@ -8,21 +8,36 @@
 <section class="section rail">
   <div class="container">
     <div class="section-head">
+      <p class="eyebrow">
+        <span class="eyebrow-index">01</span>
+        Research platform overview
+      </p>
       <h2 class="section-title">Structured Traceability, Retrieval, and Intelligence eXtraction.</h2>
       <p class="lead">
-        STRIX is a research-stage computational intelligence platform investigating methods for generating
-        independently verifiable, temporally relevant, evidence-supported, and reproducible conclusions.
-        Everything on this page describes research objectives and technical uncertainties, not validated
-        performance.
+        STRIX is an evidence-grounded computational intelligence platform — an implemented research prototype
+        investigating methods for producing conclusions that are independently verifiable, temporally aware,
+        evidence-supported, and reproducible. The prototype is pre-release research software. Everything on
+        this page describes research objectives and prototype capabilities, not validated scientific
+        performance or production readiness.
       </p>
+    </div>
+
+    <div class="tags">
+      <span class="tag">Research prototype</span>
+      <span class="tag">Evidence-grounded</span>
+      <span class="tag">Independent verification</span>
+      <span class="tag">Falsification-first</span>
+      <span class="tag">Pre-release</span>
     </div>
 
     <div class="notice">
       <span class="notice-label">Research status</span>
       <p>
-        STRIX is under active research and development. The capabilities described here are research
-        objectives and technical hypotheses. They have not been independently validated, and no performance,
-        funding, patent, or certification claims are made or implied.
+        STRIX is under active research and development. The capabilities described below are implemented in a
+        pre-release research prototype and exercised by an extensive automated test suite, including
+        adversarial tests. The platform has not been independently validated, is not production-qualified, and
+        no performance, funding, patent, certification, or institutional-relationship claims are made or
+        implied.
       </p>
     </div>
   </div>
@@ -32,8 +47,8 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">
-        <span class="eyebrow-index">01</span>
-        Research problem
+        <span class="eyebrow-index">02</span>
+        Research problem and motivation
       </p>
       <h2 class="section-title">Plausible is not the same as supported.</h2>
       <p class="lead">
@@ -44,17 +59,9 @@
         verification.
       </p>
     </div>
-  </div>
-</section>
 
-<section class="section rail">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">
-        <span class="eyebrow-index">02</span>
-        Research objective
-      </p>
-      <h2 class="section-title">Integrate evidence, time, and verification into one process.</h2>
+    <div class="section-head" style="margin-top: var(--space-gutter)">
+      <p class="subhead">Research objective</p>
       <p class="lead">
         Investigate computational methods for integrating evidence quality, temporal validity, provenance,
         contradiction analysis, uncertainty, and independent verification into a single, coherent research and
@@ -69,13 +76,630 @@
     <div class="section-head">
       <p class="eyebrow">
         <span class="eyebrow-index">03</span>
-        Research questions
+        Current implementation and development status
+      </p>
+      <h2 class="section-title">What the prototype does today.</h2>
+      <p class="lead">
+        The following capabilities are implemented in the research prototype and exercised by automated tests
+        — including adversarial tests that confirm the verifier cannot be coerced into endorsing an
+        unsupported or contradicted claim. Each capability is labeled by maturity. Proposed integrations that
+        are not yet implemented are described separately and marked as proposed.
+      </p>
+    </div>
+
+    <p class="subhead">Implemented in the prototype</p>
+    <div class="grid grid-2">
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Ingestion</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Document ingestion &amp; format detection</h3>
+        <p class="card-body">
+          Content-based detection and ingestion for structured engineering formats (ReqIF, RIF, OSCAL, XML)
+          and plain text or Markdown, plus text extraction from PDF, DOCX, and HTML documents. PDF extraction
+          handles machine-readable files; scanned, image-only PDFs are flagged rather than silently accepted
+          (no OCR).
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Evidence store</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Content-addressed evidence storage</h3>
+        <p class="card-body">
+          A content-addressed (SHA-256) evidence store with deduplication, reference counting, and read-back
+          integrity verification, so every stored artifact is identified and retrieved by its content hash.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Lakehouse</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Bronze / Silver / Gold document lakehouse</h3>
+        <p class="card-body">
+          A medallion lakehouse — raw preservation, normalized refinement, and a queryable presentation layer
+          — operating on an embedded analytical warehouse with a transform layer. A cloud-warehouse target
+          exists as offline-tested SQL generation only.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Normalization</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Apache Arrow &amp; Parquet normalization</h3>
+        <p class="card-body">
+          Normalization to Apache Arrow and Parquet with exact decimal typing — numeric values are never
+          coerced to floating point — and a content hash per file for deterministic, verifiable output.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Attribution</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Assertion-level evidence attribution</h3>
+        <p class="card-body">
+          Each assertion is bound to specific evidence identifiers and a sub-document anchor, rather than to a
+          whole source. Assertions whose supporting evidence cannot be resolved are dropped and disclosed.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Verification</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Independent verification</h3>
+        <p class="card-body">
+          Verification is performed by independent recomputation, decoupled from drafting: the language model
+          proposes a claim and never sets or sees its own verdict. Adversarial tests confirm a contradiction
+          cannot be laundered into a verified result.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Abstention</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Principled abstention</h3>
+        <p class="card-body">
+          Multiple independent fail-closed checks withhold a conclusion when support is insufficient, and
+          physically remove unsupported prose, so the system abstains rather than fabricates.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Reproducibility</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Reproducible verification records</h3>
+        <p class="card-body">
+          Each run produces a replayable record — recomputed offline and compared stage-by-stage — with a
+          cryptographic signature and a hash-chained audit ledger, so a prior result can be regenerated and
+          independently reviewed.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Isolation</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Institutional knowledge isolation</h3>
+        <p class="card-body">
+          Governed boundaries are enforced on the retrieval path: a cross-instance read returns not-found and
+          does not leak existence. This is application-layer scoping, not cryptographic per-tenant
+          partitioning.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Access</p>
+          <span class="status status-impl">Implemented</span>
+        </div>
+        <h3 class="card-title">Authenticated research interfaces</h3>
+        <p class="card-body">
+          The research API and interface are authenticated with signed tokens and workspace role-based access
+          control, deny-by-default: sensitive routes refuse to serve when no verifier or identity is
+          configured.
+        </p>
+      </article>
+    </div>
+
+    <p class="subhead" style="margin-top: var(--space-gutter)">Partial / under active development</p>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Retrieval</p>
+          <span class="status status-partial">Partial</span>
+        </div>
+        <h3 class="card-title">Evidence retrieval &amp; indexing</h3>
+        <p class="card-body">
+          Hybrid lexical (BM25) and sparse-vector retrieval with reciprocal-rank fusion are implemented and
+          tested. Learned semantic embeddings and external search backends are not yet in place; the current
+          vector path is non-semantic.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Temporal</p>
+          <span class="status status-partial">Partial</span>
+        </div>
+        <h3 class="card-title">Temporal evidence assessment</h3>
+        <p class="card-body">
+          As-of-date scoping, freshness and staleness signals, and future-leakage prevention are implemented.
+          Full bitemporal (valid-time by knowledge-time) reasoning runs in an offline research harness.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Contradiction</p>
+          <span class="status status-partial">Partial</span>
+        </div>
+        <h3 class="card-title">Contradiction analysis</h3>
+        <p class="card-body">
+          Conflicts are surfaced — a claimed value against an independent recomputation, with optional formal
+          refutation — by design the system surfaces contradictions rather than automatically resolving them.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-panel">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">
+        <span class="eyebrow-index">04</span>
+        Institutional procedural intelligence
+      </p>
+      <h2 class="section-title">Answering a procedural question from governed sources.</h2>
+      <p class="lead">
+        The demonstrations below show how STRIX answers a question by binding each assertion to specific
+        source evidence, verifying it independently, and abstaining when support is insufficient. All source
+        material is synthetic. Figures are illustrative and are not investment, engineering, or operational
+        advice.
+      </p>
+    </div>
+
+    <p class="subhead">Genuine recorded execution — synthetic data</p>
+    <p class="card-body" style="max-width: 46rem">
+      A captured run of the prototype over a bundled synthetic fixture. The command-line layer performs no
+      calculation of its own; it collects the question and scope, runs a deterministic six-stage pipeline, and
+      prints a verified finding with the evidence identifiers that support it.
+    </p>
+    <figure class="transcript">
+      <figcaption class="transcript-head">
+        <span>Recorded prototype execution</span>
+        <span class="status status-impl">Verified</span>
+      </figcaption>
+      <pre>
+<span class="t-ink">Research scope</span>
+
+  Company: Demonstration Company
+  Ticker: DEMO
+  Question: Is operating profitability improving?
+  As-of date: August 9, 2026
+  Historical periods: 2025-Q2 and 2026-Q2
+  Data source: Synthetic bundled fixture
+
+[1/6] Preserving source artifact........ complete
+[2/6] Validating source facts........... complete
+[3/6] Calculating operating margins..... complete
+[4/6] Building evidence................. complete
+[5/6] Constructing structured claim..... complete
+[6/6] Verifying claim................... <span class="t-ok">passed</span>
+
+<span class="t-ink">Finding</span>
+
+Operating margin increased from 8.4% to 10.1%, an
+improvement of 1.7 percentage points.
+[EV-9d33ded8a427, EV-649d8a693225, EV-d1e9faaf6787]
+
+<span class="t-ok">Verification: Passed</span>
+Research run: RUN-20260809-001
+
+Synthetic demonstration data — not investment advice.</pre>
+    </figure>
+    <p class="card-body" style="max-width: 46rem; margin-top: 1rem">
+      The finding is issued only because an independent recomputation confirmed it; the bracketed identifiers
+      are the exact evidence the claim is bound to, and the run identifier names a replayable, signed record.
+    </p>
+
+    <p class="subhead" style="margin-top: var(--space-gutter)">Illustrative procedural cases</p>
+    <p class="card-body" style="max-width: 46rem">
+      The following cases illustrate how the same discipline applies to procedural questions over synthetic
+      institutional documentation — verifying what is supported, flagging what is stale or contradicted, and
+      abstaining when the record is insufficient. These are illustrative, not recorded executions.
+    </p>
+    <div class="grid grid-2">
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Acceptance</p>
+          <span class="status status-partial">Abstains — insufficient evidence</span>
+        </div>
+        <h3 class="card-title">Has requirement R-17 satisfied all acceptance criteria?</h3>
+        <p class="card-body">
+          A passing test does not establish full acceptance: the independent acceptance review mandated by
+          R-17 is not evidenced in this synthetic corpus.
+        </p>
+        <p class="qcard-label">Supporting sources</p>
+        <ul class="method-list">
+          <li>
+            Synthetic requirements register — &ldquo;Requirement R-17 mandates an independent acceptance
+            review.&rdquo; (2026-01-10)
+          </li>
+          <li>
+            Synthetic verification report — &ldquo;Test T-17 passed; independent review signature is
+            absent.&rdquo; (2026-06-12)
+          </li>
+        </ul>
+        <p class="card-body">
+          <span class="status status-impl">Verified</span>
+          Test T-17 passed. &nbsp;
+          <span class="status status-partial">Insufficient evidence</span>
+          Full acceptance cannot be established from a passing test alone.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Temporal</p>
+          <span class="status status-partial">Stale — superseded</span>
+        </div>
+        <h3 class="card-title">Is claim C-21 supported as of the selected date?</h3>
+        <p class="card-body">
+          The original claim was corroborated, but a later revised procedure supersedes it; C-21 is no longer
+          current as of the selected date.
+        </p>
+        <p class="qcard-label">Supporting sources</p>
+        <ul class="method-list">
+          <li>Original claim source — &ldquo;Procedure P requires two reviewers.&rdquo; (rev. 2026-01-10)</li>
+          <li>
+            Revised procedure — &ldquo;The revised procedure requires three reviewers; the original claim is
+            no longer current.&rdquo; (rev. 2026-10-01)
+          </li>
+        </ul>
+        <p class="card-body">
+          <span class="status status-impl">Verified</span>
+          The original procedure required two reviewers. &nbsp;
+          <span class="status status-partial">Stale</span>
+          Superseded by the revised procedure.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Independence</p>
+          <span class="status status-partial">Contradicted</span>
+        </div>
+        <h3 class="card-title">Is AI output A-12 independently supported?</h3>
+        <p class="card-body">
+          The generated claim that all controls passed is contradicted by an independent control report
+          documenting a failure. AI-generated assertions are not treated as evidence.
+        </p>
+        <p class="qcard-label">Supporting sources</p>
+        <ul class="method-list">
+          <li>
+            Independent control report — &ldquo;The control report documents one failed control.&rdquo;
+            (2026-06-12)
+          </li>
+          <li>
+            Assurance audit — &ldquo;Flags the generated claim as contradicted by the control report.&rdquo;
+            (2026-10-01)
+          </li>
+        </ul>
+        <p class="card-body">
+          <span class="status status-impl">Verified</span>
+          An independent report documents one failed control. &nbsp;
+          <span class="status status-partial">Contradicted</span>
+          &ldquo;All controls passed&rdquo; is not supported.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Evidence bar</p>
+          <span class="status status-partial">Abstains — insufficient evidence</span>
+        </div>
+        <h3 class="card-title">Does experiment M-01 establish an improvement over baseline?</h3>
+        <p class="card-body">
+          The candidate scored higher than the baseline, but paired outcomes and uncertainty analysis are
+          unavailable, so an improvement is not established. A higher point estimate is not a statistically
+          established improvement.
+        </p>
+        <p class="qcard-label">Supporting sources</p>
+        <ul class="method-list">
+          <li>Baseline protocol — synthetic baseline result. (2026-01-10)</li>
+          <li>
+            Replication checklist — &ldquo;Independent replication and uncertainty analysis have not been
+            completed.&rdquo; (2026-10-01)
+          </li>
+        </ul>
+        <p class="card-body">
+          <span class="status status-impl">Verified</span>
+          The recorded scores, as reported. &nbsp;
+          <span class="status status-partial">Insufficient evidence</span>
+          No paired test or uncertainty analysis; the difference may not be significant.
+        </p>
+      </article>
+    </div>
+
+    <p class="subhead" style="margin-top: var(--space-gutter)">Proposed institutional knowledge connectors</p>
+    <p class="card-body" style="max-width: 46rem">
+      The prototype ingests structured documents, general documents (PDF, DOCX, HTML), and plain text today.
+      Connecting STRIX directly to authorized institutional knowledge sources is a proposed extension, not an
+      implemented integration.
+    </p>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Proposed</p>
+          <span class="status status-proposed">Proposed</span>
+        </div>
+        <h3 class="card-title">Authenticated source connectors</h3>
+        <p class="card-body">
+          Proposed authenticated connectors to institutional wikis, document repositories, and internal sites
+          — for example Confluence, SharePoint, and comparable systems — reading only sources the institution
+          authorizes.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Proposed</p>
+          <span class="status status-proposed">Proposed</span>
+        </div>
+        <h3 class="card-title">Synchronization &amp; revision tracking</h3>
+        <p class="card-body">
+          Proposed document synchronization with revision tracking, so that answers reflect the current state
+          of a source and a prior conclusion can be re-checked when its source changes.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="cap-head">
+          <p class="card-index">Proposed</p>
+          <span class="status status-proposed">Proposed</span>
+        </div>
+        <h3 class="card-title">Access-control preservation</h3>
+        <p class="card-body">
+          Proposed preservation of each source's access controls, with source-level evidence attribution, so
+          retrieval respects institutional permissions and every assertion traces to a permitted source.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section rail">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">
+        <span class="eyebrow-index">05</span>
+        Institutional applications
+      </p>
+      <h2 class="section-title">Where verifiable, governed research applies.</h2>
+      <p class="lead">
+        STRIX is designed to operate across independently governed knowledge environments, so that boundaries
+        are preserved while the same verification discipline applies within each domain. These are application
+        areas under investigation, not deployed installations.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <p class="card-index">01</p>
+        <h3 class="card-title">Engineering &amp; project management</h3>
+        <p class="card-body">
+          Requirements, verification evidence, and change notices — kept within their own boundary, with
+          procedural answers traced to the governing record.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">02</p>
+        <h3 class="card-title">Software engineering &amp; cybersecurity</h3>
+        <p class="card-body">
+          Code, configuration, control frameworks, and security knowledge — independently governed, with
+          assertions bound to the controlling source.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">03</p>
+        <h3 class="card-title">Scientific &amp; technical research</h3>
+        <p class="card-body">
+          Literature and experimental knowledge — with provenance, temporal validity, and independent
+          verification, and abstention where the evidence does not support a conclusion.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-panel">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">
+        <span class="eyebrow-index">06</span>
+        Technical architecture
+      </p>
+      <h2 class="section-title">From a question to a reproducible record.</h2>
+      <p class="lead">
+        A representation of the research process. The stages below describe the intended flow of information;
+        the implemented components that realize parts of this flow are listed beneath it.
+      </p>
+    </div>
+
+    <ol class="stage-grid">
+      <li class="stage" data-phase="research">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            01
+          </span>
+          <span class="stage-phase">Input</span>
+        </p>
+        <h3 class="stage-title">Research question</h3>
+        <p class="stage-body">A question posed within a defined institutional knowledge context.</p>
+      </li>
+      <li class="stage" data-phase="research">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            02
+          </span>
+          <span class="stage-phase">Retrieval</span>
+        </p>
+        <h3 class="stage-title">Evidence discovery</h3>
+        <p class="stage-body">Candidate evidence is gathered from governed sources.</p>
+      </li>
+      <li class="stage" data-phase="research">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            03
+          </span>
+          <span class="stage-phase">Assessment</span>
+        </p>
+        <h3 class="stage-title">Source &amp; temporal assessment</h3>
+        <p class="stage-body">Each source is assessed for quality and temporal validity.</p>
+      </li>
+      <li class="stage" data-phase="validate">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            04
+          </span>
+          <span class="stage-phase">Drafting</span>
+        </p>
+        <h3 class="stage-title">Candidate assertions</h3>
+        <p class="stage-body">Draft assertions are formed and linked to their evidence.</p>
+      </li>
+      <li class="stage" data-phase="validate">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            05
+          </span>
+          <span class="stage-phase">Verification</span>
+        </p>
+        <h3 class="stage-title">Independent verification</h3>
+        <p class="stage-body">Assertions are checked independently of the drafting step.</p>
+      </li>
+      <li class="stage" data-phase="validate">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            06
+          </span>
+          <span class="stage-phase">Analysis</span>
+        </p>
+        <h3 class="stage-title">Contradiction &amp; uncertainty</h3>
+        <p class="stage-body">Conflicts and uncertainty are identified and characterized.</p>
+      </li>
+      <li class="stage" data-phase="commercialize">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            07
+          </span>
+          <span class="stage-phase">Decision</span>
+        </p>
+        <h3 class="stage-title">Supported conclusion or abstention</h3>
+        <p class="stage-body">
+          A conclusion is issued only when adequately supported; otherwise it abstains.
+        </p>
+      </li>
+      <li class="stage" data-phase="commercialize">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            08
+          </span>
+          <span class="stage-phase">Record</span>
+        </p>
+        <h3 class="stage-title">Reproducible research record</h3>
+        <p class="stage-body">The full basis is retained so the result can be reproduced and reviewed.</p>
+      </li>
+      <li class="stage" data-phase="commercialize">
+        <p class="stage-meta">
+          <span class="stage-num">
+            <span class="visually-hidden">Step</span>
+            09
+          </span>
+          <span class="stage-phase">Revalidation</span>
+        </p>
+        <h3 class="stage-title">Temporal revalidation</h3>
+        <p class="stage-body">
+          As evidence changes or time passes, a prior conclusion is re-checked against current sources and
+          flagged when it no longer holds — returning the question to retrieval.
+        </p>
+      </li>
+    </ol>
+
+    <p class="subhead" style="margin-top: var(--space-gutter)">Implemented components</p>
+    <div class="grid grid-2">
+      <article class="card reveal">
+        <p class="card-index">Core</p>
+        <h3 class="card-title">Deterministic research core</h3>
+        <p class="card-body">
+          A typed, deterministic core with exact decimal arithmetic and SHA-256 content hashing throughout.
+          The language model proposes claims; it never performs the verifying computation.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Data</p>
+        <h3 class="card-title">Lakehouse &amp; normalization</h3>
+        <p class="card-body">
+          A Bronze / Silver / Gold lakehouse on an embedded analytical warehouse with a transform layer,
+          normalizing to Apache Arrow and Parquet with exact decimal types and per-file content hashes.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Retrieval</p>
+        <h3 class="card-title">Hybrid retrieval</h3>
+        <p class="card-body">
+          Hybrid lexical (BM25) and sparse-vector retrieval combined by reciprocal-rank fusion. Learned
+          semantic embeddings are not yet implemented.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Assurance</p>
+        <h3 class="card-title">Verification &amp; records</h3>
+        <p class="card-body">
+          An independent recomputation verifier, fail-closed abstention, cryptographically signed and
+          replayable run records, and a hash-chained audit ledger.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Interfaces</p>
+        <h3 class="card-title">Service &amp; interface</h3>
+        <p class="card-body">
+          A service API with streaming progress and a research interface, authenticated with signed tokens and
+          workspace role-based access control, deny-by-default.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Inference</p>
+        <h3 class="card-title">Operator-configured inference</h3>
+        <p class="card-body">
+          Language-model inference is provided by an operator-configured provider under explicit budget and
+          cost controls; the model's role is bounded to proposing claims.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section rail">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">
+        <span class="eyebrow-index">07</span>
+        Scientific research questions
       </p>
       <h2 class="section-title">Open questions and technical uncertainties.</h2>
       <p class="lead">
-        The research investigates whether the proposed methodology can achieve the following. Select a
-        question to see the working hypothesis under investigation. These are hypotheses to be tested, not
-        established breakthroughs or measured results.
+        The research investigates whether the methodology can achieve the following. Select a question to see
+        the working hypothesis under investigation. These are hypotheses to be tested, not established
+        breakthroughs or measured results.
       </p>
     </div>
 
@@ -200,137 +824,15 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">
-        <span class="eyebrow-index">04</span>
-        Conceptual architecture
+        <span class="eyebrow-index">08</span>
+        Experimental evaluation and findings
       </p>
-      <h2 class="section-title">From a question to a reproducible record.</h2>
+      <h2 class="section-title">How the research is evaluated, and what is claimed.</h2>
       <p class="lead">
-        A conceptual representation of the research process under investigation. It illustrates the intended
-        flow of information, not an operational system or measured behavior.
-      </p>
-    </div>
-
-    <ol class="stage-grid">
-      <li class="stage" data-phase="research">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            01
-          </span>
-          <span class="stage-phase">Input</span>
-        </p>
-        <h3 class="stage-title">Research question</h3>
-        <p class="stage-body">A question posed within a defined institutional knowledge context.</p>
-      </li>
-      <li class="stage" data-phase="research">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            02
-          </span>
-          <span class="stage-phase">Retrieval</span>
-        </p>
-        <h3 class="stage-title">Evidence discovery</h3>
-        <p class="stage-body">Candidate evidence is gathered from governed sources.</p>
-      </li>
-      <li class="stage" data-phase="research">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            03
-          </span>
-          <span class="stage-phase">Assessment</span>
-        </p>
-        <h3 class="stage-title">Source &amp; temporal assessment</h3>
-        <p class="stage-body">Each source is assessed for quality and temporal validity.</p>
-      </li>
-      <li class="stage" data-phase="validate">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            04
-          </span>
-          <span class="stage-phase">Drafting</span>
-        </p>
-        <h3 class="stage-title">Candidate assertions</h3>
-        <p class="stage-body">Draft assertions are formed and linked to their evidence.</p>
-      </li>
-      <li class="stage" data-phase="validate">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            05
-          </span>
-          <span class="stage-phase">Verification</span>
-        </p>
-        <h3 class="stage-title">Independent verification</h3>
-        <p class="stage-body">Assertions are checked independently of the drafting step.</p>
-      </li>
-      <li class="stage" data-phase="validate">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            06
-          </span>
-          <span class="stage-phase">Analysis</span>
-        </p>
-        <h3 class="stage-title">Contradiction &amp; uncertainty</h3>
-        <p class="stage-body">Conflicts and uncertainty are identified and characterized.</p>
-      </li>
-      <li class="stage" data-phase="commercialize">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            07
-          </span>
-          <span class="stage-phase">Decision</span>
-        </p>
-        <h3 class="stage-title">Supported conclusion or abstention</h3>
-        <p class="stage-body">
-          A conclusion is issued only when adequately supported; otherwise it abstains.
-        </p>
-      </li>
-      <li class="stage" data-phase="commercialize">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            08
-          </span>
-          <span class="stage-phase">Record</span>
-        </p>
-        <h3 class="stage-title">Reproducible research record</h3>
-        <p class="stage-body">The full basis is retained so the result can be reproduced and reviewed.</p>
-      </li>
-      <li class="stage" data-phase="commercialize">
-        <p class="stage-meta">
-          <span class="stage-num">
-            <span class="visually-hidden">Step</span>
-            09
-          </span>
-          <span class="stage-phase">Revalidation</span>
-        </p>
-        <h3 class="stage-title">Temporal revalidation</h3>
-        <p class="stage-body">
-          As evidence changes or time passes, a prior conclusion is re-checked against current sources and
-          flagged when it no longer holds — returning the question to retrieval.
-        </p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="section rail">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">
-        <span class="eyebrow-index">05</span>
-        Proposed technical validation
-      </p>
-      <h2 class="section-title">How the research would be evaluated.</h2>
-      <p class="lead">
-        The research proposes comparative evaluations against conventional retrieval-augmented generation,
-        citation-enabled AI research systems, and other appropriate baselines. Quantitative results will be
-        published only when independently supported by documented experiments.
+        STRIX is evaluated under a falsification-first standard: a method is treated as unproven until
+        evidence survives attempts to refute it. Evaluations compare the methodology against conventional
+        retrieval-augmented generation, citation-enabled research systems, and other appropriate baselines.
+        Quantitative results are held to a release standard and are not published here.
       </p>
     </div>
 
@@ -364,6 +866,86 @@
         </ul>
       </article>
     </div>
+
+    <div class="callout">
+      <p class="callout-label">What is and is not claimed</p>
+      <p class="callout-body">
+        Software qualification — that the prototype runs correctly and passes its engineering checks — is
+        distinct from scientific validation of a research hypothesis. The research questions above remain
+        open. STRIX does not claim superiority over retrieval-augmented generation or any baseline, and
+        negative and mixed results are treated as first-class outcomes. Quantitative findings will be
+        published only when independently supported by documented experiments.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section rail">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">
+        <span class="eyebrow-index">09</span>
+        Institutional deployment and security architecture
+      </p>
+      <h2 class="section-title">Designed for institution-controlled operation.</h2>
+      <p class="lead">
+        STRIX is designed to run within an institution's own environment, over data the institution
+        authorizes, under its own identity and access controls. The capabilities below are implemented in the
+        prototype; the deployment posture is a design for institutional operation, not a certified or
+        accredited system.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card reveal">
+        <p class="card-index">Identity</p>
+        <h3 class="card-title">Authentication &amp; access control</h3>
+        <p class="card-body">
+          Signed-token authentication with workspace role-based access control, deny-by-default. Sensitive
+          routes refuse to serve when identity or a verifier is not configured.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Boundaries</p>
+        <h3 class="card-title">Permission-aware retrieval &amp; isolation</h3>
+        <p class="card-body">
+          Governed boundaries are enforced on the retrieval path, with cross-instance reads returning
+          not-found. This is application-layer scoping, not cryptographic per-tenant partitioning.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Audit</p>
+        <h3 class="card-title">Auditability</h3>
+        <p class="card-body">
+          A hash-chained audit ledger and cryptographically signed, replayable run records support independent
+          review of what was concluded and on what basis.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Ingestion</p>
+        <h3 class="card-title">Authorized data ingestion</h3>
+        <p class="card-body">
+          Ingestion operates over sources the institution authorizes, preserving the original bytes so a run
+          can be replayed offline from the exact material it used.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Inference</p>
+        <h3 class="card-title">Approved inference infrastructure</h3>
+        <p class="card-body">
+          Language-model inference is provided through an operator-configured provider, so an institution can
+          direct inference to infrastructure it approves.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">Boundary of claims</p>
+        <h3 class="card-title">What is not claimed</h3>
+        <p class="card-body">
+          No regulatory compliance, security certification, accreditation, or production qualification is
+          claimed. These require evidence and processes beyond the current research prototype.
+        </p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -371,45 +953,69 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">
-        <span class="eyebrow-index">06</span>
-        Institutional demonstration
+        <span class="eyebrow-index">10</span>
+        Research partnerships and commercialization
       </p>
-      <h2 class="section-title">Proposed evaluation across governed environments.</h2>
+      <h2 class="section-title">Ways to engage with the research.</h2>
       <p class="lead">
-        The research proposes evaluating STRIX across independently governed knowledge environments, to test
-        whether boundaries can be preserved while the methodology holds up in different domains.
+        We welcome conversations with research and technology organizations evaluating evidence-grounded,
+        independently verifiable research infrastructure. An inquiry is a conversation, not a commitment.
       </p>
     </div>
 
     <div class="grid grid-3">
       <article class="card reveal">
         <p class="card-index">01</p>
-        <h3 class="card-title">Engineering &amp; project management</h3>
-        <p class="card-body">Technical and programmatic knowledge, kept within its own boundary.</p>
+        <h3 class="card-title">Research demonstration</h3>
+        <p class="card-body">
+          A walkthrough of the prototype over synthetic or authorized public documentation.
+        </p>
       </article>
       <article class="card reveal">
         <p class="card-index">02</p>
-        <h3 class="card-title">Software engineering &amp; cybersecurity</h3>
-        <p class="card-body">Code, configuration, and security knowledge, independently governed.</p>
+        <h3 class="card-title">Proof-of-concept engagement</h3>
+        <p class="card-body">
+          A scoped institutional proof of concept over a defined, authorized knowledge environment.
+        </p>
       </article>
       <article class="card reveal">
         <p class="card-index">03</p>
-        <h3 class="card-title">Scientific &amp; technical research</h3>
-        <p class="card-body">Literature and experimental knowledge, with provenance and timing.</p>
+        <h3 class="card-title">Research collaboration</h3>
+        <p class="card-body">
+          Joint investigation of the open research questions, including evaluation design and methodology.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">04</p>
+        <h3 class="card-title">Technical evaluation</h3>
+        <p class="card-body">
+          A deeper technical review of the architecture, verification method, and development status.
+        </p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">05</p>
+        <h3 class="card-title">Commercial licensing discussion</h3>
+        <p class="card-body">An early conversation about potential licensing as the research matures.</p>
+      </article>
+      <article class="card reveal">
+        <p class="card-index">06</p>
+        <h3 class="card-title">Technical evaluation materials</h3>
+        <p class="card-body">Request further technical detail appropriate for an institutional review.</p>
       </article>
     </div>
 
     <div class="callout">
       <p class="callout-label">Scope of demonstration material</p>
       <p class="callout-body">
-        Demonstrations may use authorized public documents and synthetic institutional records. Use of any
+        Demonstrations use authorized public documents and synthetic institutional records. Use of any
         organization's public materials does not imply that organization's participation, sponsorship, or
-        endorsement.
+        endorsement, and nothing on this page implies an existing relationship with any institution.
       </p>
     </div>
 
-    <div class="rc-cta">
+    <div class="btn-row rc-cta">
       <a class="btn btn-primary" href="/partnerships">Discuss a research demonstration</a>
+      <a class="btn btn-secondary" href="/contact">Contact the research team</a>
     </div>
   </div>
 </section>
