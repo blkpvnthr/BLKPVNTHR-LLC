@@ -91,6 +91,7 @@ const ORG_JSONLD = {
   address: { '@type': 'PostalAddress', addressRegion: 'MD', addressCountry: 'US' },
   founder: { '@type': 'Person', name: 'Asmaa Abdul-Amin' },
   knowsAbout: [
+    'Advanced decision intelligence',
     'Evidence-grounded artificial intelligence',
     'Independent computational verification',
     'Information provenance and traceability',
@@ -152,7 +153,7 @@ export const PAGES = [
     body: 'technologies.html',
     title: 'Technologies — BLKPVNTHR LLC',
     description:
-      'The BLKPVNTHR technology portfolio with accurate maturity indicators: STRIX (research), applied computational engineering, and PantherByte commercial services.',
+      'The BLKPVNTHR technology portfolio, honestly staged: the C-Engine, ATLAS, and STRIX engines, in-development GLACIAL financial intelligence, and PantherByte services.',
     sitemap: { changefreq: 'monthly', priority: 0.8 }
   },
   {
